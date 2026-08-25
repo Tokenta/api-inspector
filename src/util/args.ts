@@ -14,6 +14,8 @@ export interface ParsedArgs {
   positionals: string[];
 }
 
+const BOOLEAN_FLAGS = new Set(["quick", "full-context", "json", "no-color"]);
+
 export function parseArgs(argv: string[]): ParsedArgs {
   const args = argv.slice(2);
   const flags: Record<string, string | boolean> = {};
@@ -42,6 +44,10 @@ export function parseArgs(argv: string[]): ParsedArgs {
         continue;
       }
       const key = token.slice(2);
+      if (BOOLEAN_FLAGS.has(key)) {
+        flags[key] = true;
+        continue;
+      }
       const next = args[i + 1];
       if (next != null && !next.startsWith("-")) {
         flags[key] = next;
