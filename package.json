@@ -14,6 +14,7 @@
   ],
   "scripts": {
     "build": "tsc -p .",
+    "test": "npm run build && node --test",
     "prepare": "npm run build",
     "start": "node dist/cli.js",
     "verify": "node dist/cli.js verify"
