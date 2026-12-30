@@ -6,25 +6,25 @@
 [![Node](https://img.shields.io/badge/node-%3E=20-3c873a.svg)](https://nodejs.org)
 [![Status](https://img.shields.io/badge/status-alpha-orange.svg)](#roadmap)
 
-Detect model identity mismatches, rate-limit discrepancies, quota anomalies, and performance claims of any OpenAI / Anthropic / Gemini / OpenAI-compatible LLM endpoint — in under a minute, from your terminal, with zero runtime dependencies.
+[**Try Tokenta Check without an API key**](https://tokenta.github.io/check/?utm_source=github) · [Watch the 40-second example](https://tokenta.github.io/check/?utm_source=github#watch) · [Download the offline calculator](https://github.com/Tokenta/check/releases/latest/download/Tokenta-Check.html)
 
----
+## Which tool fits your question?
 
-## Why API Inspector
+| You have | Where to start | What you can learn |
+| --- | --- | --- |
+| A usage record and a bill | [Tokenta Check](https://tokenta.toni-adreal-5851.chatgpt.site/check?utm_source=github) | Compare token counts and prices in your browser, including cache reads and writes. |
+| A saved Inspector JSON report | [Open a redacted copy in the checker](https://tokenta.toni-adreal-5851.chatgpt.site/check?utm_source=github) | Review the earlier result. Original usage counts and a rate card are needed to recalculate a bill. |
+| Permission to test a live API | [API Inspector](#install) | Collect observations about behavior and performance. Live requests may incur charges. |
 
-Most developers no longer buy AI access from official providers. They buy from resellers, marketplaces, Discord sellers, Telegram channels, generic API hubs, or "OpenAI-compatible" gateways. A typical purchase looks like this:
+A label, a model’s self-description or a score cannot establish which upstream model served a request. Confirm routing policies and aliases with the provider. Keep secrets and private hostnames out of reports, tickets and public issues.
 
-| Seller claims | Reality (often) |
-| --- | --- |
-| `gpt-4o` | Routed to **Kimi K2** or **DeepSeek-V3** behind a translation prompt |
-| 100 RPM | 10 RPM in practice; 429s after the third request |
-| 128K context | Hard fails above 32K |
-| $100 of credit | $0.12 left on a shared account |
-| Stable model | Silently swapped between providers per-request |
+## Example · Did the cached rate apply?
 
-There is currently no easy way for buyers to **independently verify** any of this. API Inspector is that tool.
+A fictional response contains 10,000 input tokens, **including** 8,000 cache reads, and 500 output tokens. With rates of $2, $0.50 and $8 per million for regular input, cache reads and output, the three line items are $0.004 each. The total is **$0.012**. Using the regular rate for all input gives **$0.024**.
 
-It runs the same kind of verification pipeline Tokenta uses internally to grade listings on its trusted-API marketplace, packaged as a standalone CLI you can run against any endpoint you control or are evaluating.
+[Reproduce the calculation](https://tokenta.toni-adreal-5851.chatgpt.site/check?example=billing&utm_source=github) · [Compare the input and expected output](https://github.com/Tokenta/check/tree/main/examples)
+
+A difference is a reason to check billable quantities, rate eligibility and fees. For an itemized write-up, [Tokenta offers a one-time $49 API review](https://tokenta.toni-adreal-5851.chatgpt.site/review?utm_source=github). Agree on the issue and timing with [team@tokenta.space](mailto:team@tokenta.space) before invoicing. Please omit keys and raw logs.
 
 ---
 
@@ -45,36 +45,18 @@ It runs the same kind of verification pipeline Tokenta uses internally to grade 
 
 ## Install
 
-### Run with `npx` (no install)
+Use Node.js 20 or newer. The source build below was checked against v0.1.0. It does not require a published npm package.
 
-```bash
-npx @tokenta/api-inspector verify
-```
-
-Or run the latest from GitHub directly:
-
-```bash
-npx github:Tokenta/api-inspector verify
-```
-
-### Global install
-
-```bash
-npm install -g @tokenta/api-inspector
-api-inspector verify
-```
-
-### From source
-
-```bash
+```sh
 git clone https://github.com/Tokenta/api-inspector.git
 cd api-inspector
-npm install
+npm ci --ignore-scripts
 npm run build
-node dist/cli.js verify
+node dist/cli.js --version
+node dist/cli.js --help
 ```
 
-Requires Node.js 20 or newer.
+The version and help commands work without provider credentials. For a local build, replace `api-inspector` in the examples below with `node dist/cli.js`.
 
 ---
 
